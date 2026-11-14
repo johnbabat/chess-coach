@@ -1,0 +1,3 @@
+export const ENGINE_NAME = "chess-coach-engine";
+export const ENGINE_MILESTONE = "M0";
+export const ENGINE_VERSION = "0.1.0";
