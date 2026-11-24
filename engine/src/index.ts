@@ -6,3 +6,4 @@ export * from "./types.js";
 export * from "./bitboard.js";
 export * from "./board.js";
 export * from "./fen.js";
+export * from "./attacks.js";

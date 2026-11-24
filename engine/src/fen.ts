@@ -1,3 +1,4 @@
+import { isInCheck } from "./attacks.js";
 import { Board } from "./board.js";
 import {
   A1,
@@ -21,6 +22,7 @@ import {
   charToPiece,
   fileOf,
   makePiece,
+  oppositeColor,
   parseSquare,
   pieceToChar,
   rankOf,
@@ -190,6 +192,11 @@ export function parseFen(fen: string): Board {
   board.fullmoveNumber = fullmove;
 
   board.recomputeHash();
+
+  if (isInCheck(board, oppositeColor(board.sideToMove))) {
+    throw new FenError("Side not to move cannot already have its king in check");
+  }
+
   return board;
 }
 
