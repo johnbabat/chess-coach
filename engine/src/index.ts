@@ -7,3 +7,5 @@ export * from "./bitboard.js";
 export * from "./board.js";
 export * from "./fen.js";
 export * from "./attacks.js";
+export * from "./movegen.js";
+export * from "./notation.js";
