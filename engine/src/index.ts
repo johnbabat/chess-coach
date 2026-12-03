@@ -9,3 +9,4 @@ export * from "./fen.js";
 export * from "./attacks.js";
 export * from "./movegen.js";
 export * from "./notation.js";
+export * from "./perft.js";
