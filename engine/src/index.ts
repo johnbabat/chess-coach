@@ -10,3 +10,7 @@ export * from "./attacks.js";
 export * from "./movegen.js";
 export * from "./notation.js";
 export * from "./perft.js";
+export * from "./eval.js";
+export * from "./search.js";
+export * from "./game.js";
+export * from "./server.js";

@@ -1,5 +1,6 @@
 import { START_FEN, parseFen } from "./fen.js";
 import { divide, perft } from "./perft.js";
+import { startServer } from "./server.js";
 
 function main(): void {
   const args = process.argv.slice(2);
@@ -35,7 +36,22 @@ function main(): void {
     return;
   }
 
-  console.error("Commands: perft <depth> [fen]");
+  if (cmd === "serve") {
+    const port = args[1] ? Number.parseInt(args[1], 10) : 8080;
+    startServer(Number.isInteger(port) && port > 0 ? port : 8080, "127.0.0.1")
+      .then((srv) => {
+        const addr = srv.address();
+        const boundPort = typeof addr === "object" && addr ? addr.port : port;
+        console.log(`Chess Coach engine server listening on http://127.0.0.1:${boundPort}`);
+      })
+      .catch((err) => {
+        console.error("Server error:", err);
+        process.exit(1);
+      });
+    return;
+  }
+
+  console.error("Commands: perft <depth> [fen] | serve [port]");
   process.exit(1);
 }
 
