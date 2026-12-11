@@ -1,0 +1,319 @@
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0b1120;
+  --bg-panel: #131c31;
+  --bg-panel-elevated: #1b2640;
+  --bg-input: #0d1526;
+  --border-subtle: #29354f;
+  --border-strong: #3e4f73;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --accent-contrast: #082f49;
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.2);
+  --success: #22c55e;
+  --warning: #f59e0b;
+
+  --sq-light: #d8e1ea;
+  --sq-dark: #5c748c;
+  --sq-coord-light: #334155;
+  --sq-coord-dark: #e2e8f0;
+  --sq-last-move: rgba(250, 204, 21, 0.34);
+  --sq-selected: rgba(56, 189, 248, 0.42);
+  --sq-check: rgba(239, 68, 68, 0.68);
+  --legal-indicator: rgba(15, 23, 42, 0.48);
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+:where(button, input, dialog, section, aside, main, header, div, ul, ol, li) {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+:where(button, input, a):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.top-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--border-subtle);
+  margin-block-end: 1.25rem;
+}
+
+.brand-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.milestone-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--bg-panel-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-panel-elevated);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: #253352;
+  border-color: var(--accent);
+}
+
+.btn--primary {
+  background-color: var(--accent-strong);
+  border-color: var(--accent);
+  color: #f8fafc;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: #0369a1;
+}
+
+.btn--active {
+  border-color: var(--accent);
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+}
+
+.status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  margin-block-end: 1rem;
+  border-radius: 0.6rem;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+}
+
+.status-banner--check {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+.status-error {
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.board-stage {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.board-frame {
+  flex: 1;
+  max-width: 600px;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  user-select: none;
+  background-color: var(--sq-light);
+}
+
+.square--dark {
+  background-color: var(--sq-dark);
+}
+
+.square--last-move::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--sq-last-move);
+  pointer-events: none;
+}
+
+.square--selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--sq-selected);
+  box-shadow: inset 0 0 0 3px var(--accent);
+  pointer-events: none;
+}
+
+.square--check {
+  background-image: radial-gradient(circle, var(--sq-check) 20%, transparent 78%);
+}
+
+.square:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  z-index: 2;
+}
+
+.piece-svg {
+  position: relative;
+  z-index: 1;
+  width: 84%;
+  height: 84%;
+  pointer-events: none;
+}
+
+.coord {
+  position: absolute;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.square--light .coord {
+  color: var(--sq-coord-light);
+}
+
+.square--dark .coord {
+  color: var(--sq-coord-dark);
+}
+
+.coord--rank {
+  top: 3px;
+  left: 4px;
+}
+
+.coord--file {
+  bottom: 3px;
+  right: 4px;
+}
+
+.legal-dot {
+  position: relative;
+  z-index: 2;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background-color: var(--legal-indicator);
+  pointer-events: none;
+}
+
+.legal-ring {
+  position: absolute;
+  inset: 7%;
+  z-index: 2;
+  border-radius: 50%;
+  border: 4px solid var(--legal-indicator);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .square--selected {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .legal-dot,
+  .legal-ring {
+    border: 2px solid CanvasText;
+  }
+}
